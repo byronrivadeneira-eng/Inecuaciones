@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Guía paso a paso: Inecuaciones para 8vo Año de EGB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f8dfdf;
+      --on-error-container: #741b19;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-sm: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-outline: 1.5px solid #737872;
+      --border-primary: 2px solid #366948;
+      --border-error: 2px solid #b83230;
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Semantic */
+      --positive: #285e3c;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .guide-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .guide-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .guide-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Student bar (read-only status) */
+    .student-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .meta-pill strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .meta-pill.is-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Canopy Almanac / Step Progress Strip (forward-only, non-interactive) */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 30px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      user-select: none;
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Main active stage */
+    .stage-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      animation: stageEnter var(--dur-long) var(--ease-out);
+    }
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Canopy Cards */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .muted-note,
+    .card.is-leaf-highlight .kicker {
+      color: var(--on-primary-container);
+    }
+
+    /* Asymmetric 2-col layout inside thematic blocks */
+    .block-grid-wrapper {
+      container-type: inline-size;
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .asymmetric-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card-grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Typography inside content */
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose:last-child {
+      margin-bottom: 0;
+    }
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Key figure / math badge */
+    .key-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+    .math-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95em;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1em 0.45em;
+      border-radius: var(--rounded-sm);
+      white-space: nowrap;
+    }
+    .card.is-leaf-highlight .math-chip {
+      background-color: var(--background);
+      color: var(--on-primary-container);
+    }
+    .math-display-box {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+      background-color: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      text-align: left;
+      margin: var(--space-sm) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clean comparison table */
+    .almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-sm) 0;
+    }
+    .almanac-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--border-soft);
+      background-color: var(--surface-container-low);
+    }
+    .almanac-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    .almanac-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 480px;
+    }
+    .field-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .field-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--border-outline);
+      border-radius: var(--rounded);
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input.is-error {
+      border: var(--border-error);
+      background-color: var(--error-container);
+    }
+    .inline-error {
+      color: var(--on-error-container);
+      background-color: var(--error-container);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      display: none;
+    }
+    .inline-error.is-visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ochre {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    /* Interactive lab widgets inside thematic blocks */
+    .lab-panel {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .lab-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .lab-tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .range-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .svg-viz-wrap {
+      width: 100%;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+    }
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .status-banner.is-true {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-banner.is-false {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .status-banner.is-info {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Question & Answer Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-sm);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-text {
+      flex: 1;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* Option feedback states */
+    .option-btn.is-correct-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-correct-selected .option-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-selected {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .option-btn.is-wrong-selected .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-correct-hint {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      opacity: 0.88;
+    }
+
+    /* Immediate feedback box */
+    .feedback-box {
+      margin-top: var(--space-md);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      animation: stageEnter var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback-box.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .feedback-body {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Summary breakdown cards */
+    .breakdown-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .breakdown-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .breakdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .badge.is-correct {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .badge.is-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .breakdown-answer-box {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      font-size: 0.95rem;
+    }
+
+    /* Source footer */
+    .guide-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .card, .breakdown-card {
+        padding: var(--space-md);
+      }
+      .season-strip {
+        padding: var(--space-sm);
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="guide-header">
+      <p class="kicker">Matemática · 8vo Año de EGB · Guía interactiva paso a paso</p>
+      <h1 class="guide-title">Inecuaciones: desigualdades, soluciones infinitas y el cambio de signo</h1>
+      <p class="guide-subtitle">
+        Aprende a reconocer una inecuación, encontrar sus infinitas soluciones y despejarla sin caer en la trampa de los números negativos. Avanza paso a paso y alcanza el 100% en las preguntas de comprobación.
+      </p>
+      <div class="student-meta-row" id="student-meta-row" aria-live="polite"></div>
+    </header>
+
+    <nav class="season-strip" aria-label="Progreso del recorrido">
+      <span class="season-label" id="progress-label">PASO ACTUAL · REGISTRO</span>
+      <div class="season-cells" id="progress-cells"></div>
+    </nav>
+
+    <main id="main-stage" class="stage-container" aria-live="polite"></main>
+
+    <footer class="guide-footer">
+      <span>Fuente de referencia: introducción al concepto y resolución de inecuaciones («Inecuaciones.mp4»).</span>
+      <span>Regla de recorrido: avance único hacia adelante · Meta final: 100%.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA & PEDAGOGICAL STRUCTURE (100% grounded in source)
+       ============================================================ */
+    var STEPS = [
+      { id: `reg`, code: `REG`, label: `Registro inicial`, type: `register` },
+      { id: `b1`,  code: `B1`,  label: `Bloque 1: Desigualdades e inecuaciones`, type: `block1` },
+      { id: `q1`,  code: `P1`,  label: `Pregunta 1 (Bloque 1)`, type: `question`, qIndex: 0 },
+      { id: `q2`,  code: `P2`,  label: `Pregunta 2 (Bloque 1)`, type: `question`, qIndex: 1 },
+      { id: `b2`,  code: `B2`,  label: `Bloque 2: Resolver e intervalos`, type: `block2` },
+      { id: `q3`,  code: `P3`,  label: `Pregunta 3 (Bloque 2)`, type: `question`, qIndex: 2 },
+      { id: `q4`,  code: `P4`,  label: `Pregunta 4 (Bloque 2)`, type: `question`, qIndex: 3 },
+      { id: `b3`,  code: `B3`,  label: `Bloque 3: Despeje y signo negativo`, type: `block3` },
+      { id: `q5`,  code: `P5`,  label: `Pregunta 5 (Bloque 3)`, type: `question`, qIndex: 4 },
+      { id: `q6`,  code: `P6`,  label: `Pregunta 6 (Bloque 3)`, type: `question`, qIndex: 5 },
+      { id: `fin`, code: `FIN`, label: `Validación y resumen final`, type: `summary` }
+    ];
+
+    var QUESTIONS = [
+      {
+        id: `q1`,
+        blockTitle: `Bloque 1 · Pregunta 1 de 2`,
+        prompt: `En la bodega comunal se anotaron varias comparaciones sobre sacos de maíz y herramientas. ¿Cuál de las siguientes expresiones es una inecuación lineal?`,
+        options: [
+          {
+            key: `a`,
+            text: `15 + 10 = 25`,
+            correct: false,
+            feedback: `Esta es una igualdad, no una inecuación. Aunque el cálculo es verdadero, usa el signo igual (=) y no tiene ninguna variable (letra) ni un signo de desigualdad (>, <, ≥ o ≤).`
+          },
+          {
+            key: `b`,
+            text: `8 < 5 + 4`,
+            correct: false,
+            feedback: `Esta es una desigualdad numérica, porque compara 8 con 9, pero todavía no es una inecuación. Para ser inecuación debe conectar expresiones algebraicas, es decir, tener al menos una variable como x, a o m.`
+          },
+          {
+            key: `c`,
+            text: `x + 12 > 50`,
+            correct: true,
+            feedback: `¡Exacto! Cumple las dos condiciones de una inecuación: utiliza un signo de desigualdad (>) y contiene una variable (x) cuyo exponente más grande es 1, por lo que es una inecuación lineal.`
+          },
+          {
+            key: `d`,
+            text: `x² + 3 > 10`,
+            correct: false,
+            feedback: `Aunque sí es una inecuación (tiene variable y signo >), el exponente de la x es 2. Por esa razón se llama inecuación cuadrática, no lineal.`
+          }
+        ]
+      },
+      {
+        id: `q2`,
+        blockTitle: `Bloque 1 · Pregunta 2 de 2`,
+        prompt: `Don Mateo anota que los litros de leche (m) que ordeña en la mañana más 6 litros que guarda aparte son menores o iguales que 30 litros. Recuerda que la variable puede ser cualquier letra. ¿Cómo se escribe esta inecuación?`,
+        options: [
+          {
+            key: `a`,
+            text: `m + 6 = 30`,
+            correct: false,
+            feedback: `El signo = indica que ambas cantidades son exactamente iguales, pero el enunciado dice «menores o iguales», lo que exige un signo de desigualdad (≤).`
+          },
+          {
+            key: `b`,
+            text: `m + 6 ≤ 30`,
+            correct: true,
+            feedback: `¡Muy bien! En una inecuación la variable puede ser cualquier letra (como m, a, p o x) y el signo ≤ representa con exactitud «menor o igual que».`
+          },
+          {
+            key: `c`,
+            text: `m + 6 ≥ 30`,
+            correct: false,
+            feedback: `El signo ≥ se lee «mayor o igual que» (es decir, 30 litros o más). Aquí el enunciado pide «menores o iguales que 30», por lo que corresponde el signo ≤.`
+          },
+          {
+            key: `d`,
+            text: `24 + 6 ≤ 30`,
+            correct: false,
+            feedback: `Al cambiar la letra m por el número 24 convertiste la expresión en una desigualdad numérica sin incógnita. Una inecuación necesita conservar la variable.`
+          }
+        ]
+      },
+      {
+        id: `q3`,
+        blockTitle: `Bloque 2 · Pregunta 1 de 2`,
+        prompt: `Al resolver la inecuación x + 1 > 10 (por ejemplo, cuántos litros x añadir a un balde que ya tiene 1 litro para superar los 10 litros), obtenemos x > 9. ¿Qué afirmación es verdadera sobre su solución?`,
+        options: [
+          {
+            key: `a`,
+            text: `La única respuesta válida es x = 10, porque es el primer entero después de 9.`,
+            correct: false,
+            feedback: `x = 10 sí hace verdadera la desigualdad (10 + 1 = 11 > 10), pero no es la única solución. También funcionan 11, 12.5, 20, 50 y cualquier número mayor que 9.`
+          },
+          {
+            key: `b`,
+            text: `x = 9 forma parte de la solución porque 9 + 1 es igual a 10.`,
+            correct: false,
+            feedback: `Si reemplazas x por 9 queda 10 > 10, lo cual es falso porque 10 no es mayor que 10, sino igual. El signo > exige valores estrictamente mayores que 9.`
+          },
+          {
+            key: `c`,
+            text: `Tiene infinitas soluciones: todos los números mayores que 9, escritos como el intervalo (9, ∞).`,
+            correct: true,
+            feedback: `¡Correcto! Como vimos al probar con 20 o 50, una inecuación generalmente tiene infinitas soluciones y se representa en un gráfico o como el intervalo (9, ∞).`
+          },
+          {
+            key: `d`,
+            text: `No tiene solución porque ningún número sumado con 1 supera a 10.`,
+            correct: false,
+            feedback: `Cualquier número mayor que 9 (por ejemplo 20 o 50) sumado con 1 da un resultado mayor que 10, así que la inecuación sí tiene infinitas soluciones.`
+          }
+        ]
+      },
+      {
+        id: `q4`,
+        blockTitle: `Bloque 2 · Pregunta 2 de 2`,
+        prompt: `En la parcela escolar se necesitan más de 18 plantas de café entre las 6 que ya están sembradas y las x plantas nuevas del vivero (x + 6 > 18). ¿Qué valores de x cumplen esta condición?`,
+        options: [
+          {
+            key: `a`,
+            text: `x > 12, es decir, el intervalo (12, ∞).`,
+            correct: true,
+            feedback: `¡Excelente! Como el 6 está sumando, pasa al otro lado a restar (x > 18 - 6), lo que da x > 12: todos los números mayores que 12.`
+          },
+          {
+            key: `b`,
+            text: `x > 24, es decir, el intervalo (24, ∞).`,
+            correct: false,
+            feedback: `Sumaste 18 + 6, pero el 6 estaba sumando junto a la x, así que al despejar debe pasar con la operación contraria: restando (18 - 6 = 12).`
+          },
+          {
+            key: `c`,
+            text: `x < 12, es decir, el intervalo (-∞, 12).`,
+            correct: false,
+            feedback: `Restaste bien (18 - 6 = 12), pero volteaste el signo > sin motivo. Cuando un número pasa de sumar a restar, el signo de la desigualdad no cambia.`
+          },
+          {
+            key: `d`,
+            text: `x = 12, una única respuesta exacta.`,
+            correct: false,
+            feedback: `x = 12 sería la respuesta si fuera una ecuación (x + 6 = 18). Al ser una inecuación con el signo >, la respuesta incluye todos los valores mayores que 12.`
+          }
+        ]
+      },
+      {
+        id: `q5`,
+        blockTitle: `Bloque 3 · Pregunta 1 de 2`,
+        prompt: `Observa esta inecuación clave de la clase: -5x > 20. Aplicando el método recomendado de multiplicar toda la inecuación por -1 y luego despejar x, ¿cuál es el resultado correcto?`,
+        options: [
+          {
+            key: `a`,
+            text: `x > -4`,
+            correct: false,
+            feedback: `Dividiste correctamente 20 entre 5, pero olvidaste girar el signo de desigualdad (> por <). Siempre que multiplicamos o dividimos por un negativo, el signo tiene que cambiar.`
+          },
+          {
+            key: `b`,
+            text: `x < -4`,
+            correct: true,
+            feedback: `¡Exacto! Al multiplicar toda la inecuación por -1 cambian los tres elementos: -5x pasa a 5x, > cambia a < y 20 pasa a -20. Luego 5x < -20 se divide entre 5 y resulta x < -4.`
+          },
+          {
+            key: `c`,
+            text: `x < 4`,
+            correct: false,
+            feedback: `Giraste bien el signo de > a <, pero olvidaste cambiar el signo de +20 a -20 al multiplicar por -1. Recuerda cambiar los signos de toda la inecuación.`
+          },
+          {
+            key: `d`,
+            text: `x > 4`,
+            correct: false,
+            feedback: `No es correcto quitar el menos del -5 sin alterar el resto de la inecuación: al multiplicar por -1 cambian tanto el signo del 20 como el sentido de la desigualdad.`
+          }
+        ]
+      },
+      {
+        id: `q6`,
+        blockTitle: `Bloque 3 · Pregunta 2 de 2`,
+        prompt: `Compara estos dos ejercicios finales de la clase: (1) x - 3 < 5  y  (2) -4x ≥ 20. ¿En cuál debe cambiar el sentido del signo de desigualdad al despejar x, y cuáles son sus resultados?`,
+        options: [
+          {
+            key: `a`,
+            text: `Cambia en ambos: quedan x > 8 y x ≤ -5.`,
+            correct: false,
+            feedback: `En el segundo (-4x ≥ 20) sí cambia porque el -4 multiplica a la x. En el primero (x - 3 < 5), el 3 solo está restando y pasa a sumar (x < 5 + 3), por lo que el signo < no cambia.`
+          },
+          {
+            key: `b`,
+            text: `Cambia solo en el primero (x > 8), porque lleva un signo menos delante del 3.`,
+            correct: false,
+            feedback: `¡Cuidado con esa confusión! En x - 3 < 5, el 3 está restando, no multiplicando a la x. Al pasarlo a sumar (x < 8) no cambia el signo; solo cambia cuando un negativo multiplica o divide a la x.`
+          },
+          {
+            key: `c`,
+            text: `Cambia solo en el segundo (-4x ≥ 20), quedando x ≤ -5; en el primero no cambia y queda x < 8.`,
+            correct: true,
+            feedback: `¡Perfecto! En x - 3 < 5 el 3 pasa a sumar sin cambiar el signo (x < 8). En -4x ≥ 20, el -4 está multiplicando a la x: al multiplicar por -1 (4x ≤ -20) y dividir entre 4, el signo ≥ cambia a ≤ y queda x ≤ -5.`
+          },
+          {
+            key: `d`,
+            text: `No cambia en ninguno: quedan x < 8 y x ≥ -5.`,
+            correct: false,
+            feedback: `En el primero (x < 8) acertaste, pero en -4x ≥ 20 la x está multiplicada por un número negativo (-4). Siempre que multiplicamos o dividimos por un negativo, ≥ debe girar a ≤.`
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Single source of truth)
+       ============================================================ */
+    var appState = {
+      studentId: ``,
+      stepIndex: 0,
+      attemptCount: 1,
+      answers: {},       /* { qId: { selectedKey: string, correct: boolean, feedback: string, selectedText: string, correctText: string } } */
+      optionOrders: {},  /* { qId: ['b', 'd', 'a', 'c'] } */
+      completed100: false
+    };
+
+    var uiTemp = {
+      block1Sample: 0,
+      block2SliderX: 12,
+      block3Case: `neg`,
+      block3Step: 0
+    };
+
+    /* ============================================================
+       INITIALIZATION & STATE PERSISTENCE
+       ============================================================ */
+    function buildInitialOptionOrders() {
+      var orders = {};
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        orders[q.id] = q.options.map(function(opt) { return opt.key; });
+      }
+      return orders;
+    }
+
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function generateShuffledOrders() {
+      var orders = {};
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        orders[q.id] = shuffleArray(q.options.map(function(opt) { return opt.key; }));
+      }
+      return orders;
+    }
+
+    function restoreState(saved) {
+      if (typeof saved.studentId === `string`) appState.studentId = saved.studentId;
+      if (typeof saved.stepIndex === `number` && saved.stepIndex >= 0 && saved.stepIndex < STEPS.length) {
+        appState.stepIndex = saved.stepIndex;
+      }
+      if (typeof saved.attemptCount === `number` && saved.attemptCount >= 1) {
+        appState.attemptCount = saved.attemptCount;
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+      if (saved.optionOrders && typeof saved.optionOrders === `object`) {
+        appState.optionOrders = saved.optionOrders;
+      } else {
+        appState.optionOrders = buildInitialOptionOrders();
+      }
+      appState.completed100 = Boolean(saved.completed100);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            studentId: appState.studentId,
+            stepIndex: appState.stepIndex,
+            attemptCount: appState.attemptCount,
+            answers: appState.answers,
+            optionOrders: appState.optionOrders,
+            completed100: appState.completed100
+          });
+        } catch (err) {
+          /* Safe no-op in preview */
+        }
+      }
+    }
+
+    async function initApp() {
+      appState.optionOrders = buildInitialOptionOrders();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            restoreState(saved);
+          }
+        } catch (err) {
+          /* Start clean */
+        }
+      }
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* ============================================================
+       ESCAPE HTML HELPER
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* ============================================================
+       NAVIGATION & ACTIONS (Forward-only!)
+       ============================================================ */
+    function handleRegisterSubmit(event) {
+      if (event) event.preventDefault();
+      var input = document.getElementById(`student-id-input`);
+      var errEl = document.getElementById(`student-id-error`);
+      if (!input) return;
+
+      var val = input.value.trim();
+      if (val.length < 2) {
+        input.classList.add(`is-error`);
+        if (errEl) {
+          errEl.textContent = `Ingresa tu nombre completo o código de estudiante (mínimo 2 caracteres) para iniciar.`;
+          errEl.classList.add(`is-visible`);
+        }
+        input.focus();
+        return;
+      }
+
+      appState.studentId = val;
+      appState.stepIndex = 1;
+      appState.attemptCount = 1;
+      appState.answers = {};
+      appState.completed100 = false;
+      appState.optionOrders = buildInitialOptionOrders();
+      persistState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function advanceStep() {
+      var current = STEPS[appState.stepIndex];
+      if (!current) return;
+
+      /* Prevent advancing from a question before answering it */
+      if (current.type === `question`) {
+        var q = QUESTIONS[current.qIndex];
+        if (!q || !appState.answers[q.id]) return;
+      }
+
+      if (appState.stepIndex < STEPS.length - 1) {
+        appState.stepIndex += 1;
+        /* Check if entering summary with 100% */
+        if (STEPS[appState.stepIndex].type === `summary`) {
+          var scoreInfo = calculateScore();
+          appState.completed100 = (scoreInfo.percent === 100);
+        }
+        persistState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function selectQuestionOption(qId, optionKey) {
+      /* Once answered, cannot change answer */
+      if (appState.answers[qId]) return;
+
+      var qObj = null;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        if (QUESTIONS[i].id === qId) {
+          qObj = QUESTIONS[i];
+          break;
+        }
+      }
+      if (!qObj) return;
+
+      var chosen = null;
+      var correctOpt = null;
+      for (var j = 0; j < qObj.options.length; j++) {
+        if (qObj.options[j].key === optionKey) chosen = qObj.options[j];
+        if (qObj.options[j].correct) correctOpt = qObj.options[j];
+      }
+      if (!chosen || !correctOpt) return;
+
+      appState.answers[qId] = {
+        selectedKey: chosen.key,
+        correct: Boolean(chosen.correct),
+        feedback: chosen.feedback,
+        selectedText: chosen.text,
+        correctText: correctOpt.text
+      };
+
+      persistState();
+      renderApp();
+    }
+
+    function restartJourney() {
+      appState.answers = {};
+      appState.attemptCount += 1;
+      appState.stepIndex = 1; /* Back to Bloque 1, preserving studentId */
+      appState.completed100 = false;
+      appState.optionOrders = generateShuffledOrders();
+      uiTemp.block1Sample = 0;
+      uiTemp.block2SliderX = 12;
+      uiTemp.block3Case = `neg`;
+      uiTemp.block3Step = 0;
+      persistState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function downloadSummaryTxt() {
+      var scoreInfo = calculateScore();
+      var lines = [
+        `GUÍA INTERACTIVA DE ESTUDIO: INECUACIONES (8VO EGB)`,
+        `====================================================`,
+        `Estudiante / Identificador: ${appState.studentId}`,
+        `Intento: #${appState.attemptCount}`,
+        `Resultado final: ${scoreInfo.percent}% (${scoreInfo.correctCount} de ${QUESTIONS.length} correctas)`,
+        `Estado: ${scoreInfo.percent === 100 ? `APROBADO AL 100%` : `PENDIENTE (requiere 100%)`}`,
+        ``,
+        `DESGLOSE DE PREGUNTAS Y RETROALIMENTACIÓN`,
+        `----------------------------------------------------`
+      ];
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var ans = appState.answers[q.id];
+        lines.push(`${i + 1}. ${q.prompt}`);
+        if (ans) {
+          lines.push(`   Tu respuesta: ${ans.selectedText} [${ans.correct ? `CORRECTA` : `INCORRECTA`}]`);
+          if (!ans.correct) {
+            lines.push(`   Respuesta correcta: ${ans.correctText}`);
+          }
+          lines.push(`   Por qué: ${ans.feedback}`);
+        }
+        lines.push(``);
+      }
+      var content = lines.join(`\n`);
+      var safeName = appState.studentId.toLowerCase().replace(/[^a-z0-9]+/g, `-`) || `estudiante`;
+      var filename = `resumen-inecuaciones-${safeName}.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        var blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* Interactive lab handlers */
+    function setBlock1Sample(idx) {
+      uiTemp.block1Sample = idx;
+      renderBlock1Lab();
+    }
+
+    function updateBlock2Slider(val) {
+      uiTemp.block2SliderX = Number(val);
+      renderBlock2Lab();
+    }
+
+    function setBlock3Case(mode) {
+      uiTemp.block3Case = mode;
+      uiTemp.block3Step = 0;
+      renderBlock3Lab();
+    }
+
+    function setBlock3Step(stepNum) {
+      uiTemp.block3Step = stepNum;
+      renderBlock3Lab();
+    }
+
+    /* ============================================================
+       SCORE CALCULATION
+       ============================================================ */
+    function calculateScore() {
+      var correctCount = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var ans = appState.answers[QUESTIONS[i].id];
+        if (ans && ans.correct) correctCount += 1;
+      }
+      var percent = Math.round((correctCount / QUESTIONS.length) * 100);
+      return {
+        correctCount: correctCount,
+        total: QUESTIONS.length,
+        percent: percent
+      };
+    }
+
+    /* ============================================================
+       RENDERING
+       ============================================================ */
+    function renderHeaderMeta() {
+      var el = document.getElementById(`student-meta-row`);
+      if (!el) return;
+
+      if (!appState.studentId) {
+        el.innerHTML = `<span class="meta-pill is-ochre">Paso previo: registra tu nombre antes de empezar</span>`;
+        return;
+      }
+
+      var answeredCount = Object.keys(appState.answers).length;
+      el.innerHTML = `
+        <span class="meta-pill">Estudiante: <strong>${escapeHtml(appState.studentId)}</strong></span>
+        <span class="meta-pill is-ochre">Intento #${appState.attemptCount} · Preguntas respondidas: ${answeredCount}/${QUESTIONS.length}</span>
+      `;
+    }
+
+    function renderProgressStrip() {
+      var labelEl = document.getElementById(`progress-label`);
+      var cellsEl = document.getElementById(`progress-cells`);
+      if (!labelEl || !cellsEl) return;
+
+      var currentStep = STEPS[appState.stepIndex] || STEPS[0];
+      labelEl.textContent = `PASO ${appState.stepIndex + 1} DE ${STEPS.length} · ${currentStep.label.toUpperCase()}`;
+
+      var html = ``;
+      for (var i = 0; i < STEPS.length; i++) {
+        var st = STEPS[i];
+        var cls = `season-cell`;
+        if (i < appState.stepIndex) {
+          cls += ` is-peak`;
+        } else if (i === appState.stepIndex) {
+          cls += ` is-prep`;
+        }
+        html += `<span class="${cls}" title="${escapeHtml(st.label)}">${st.code}</span>`;
+      }
+      cellsEl.innerHTML = html;
+    }
+
+    function renderApp() {
+      renderHeaderMeta();
+      renderProgressStrip();
+
+      var mainEl = document.getElementById(`main-stage`);
+      if (!mainEl) return;
+
+      var step = STEPS[appState.stepIndex] || STEPS[0];
+
+      if (step.type === `register`) {
+        mainEl.innerHTML = renderRegisterView();
+      } else if (step.type === `block1`) {
+        mainEl.innerHTML = renderBlock1View();
+        renderBlock1Lab();
+      } else if (step.type === `block2`) {
+        mainEl.innerHTML = renderBlock2View();
+        renderBlock2Lab();
+      } else if (step.type === `block3`) {
+        mainEl.innerHTML = renderBlock3View();
+        renderBlock3Lab();
+      } else if (step.type === `question`) {
+        mainEl.innerHTML = renderQuestionView(step.qIndex);
+      } else if (step.type === `summary`) {
+        mainEl.innerHTML = renderSummaryView();
+      }
+    }
+
+    /* ---------- STEP 0: REGISTER ---------- */
+    function renderRegisterView() {
+      return `
+        <section class="card is-leaf-highlight">
+          <p class="kicker">Inicio del recorrido</p>
+          <h2 class="section-heading">Registra tu identificador antes de comenzar</h2>
+          <p class="prose">
+            Esta guía tiene <strong>3 bloques temáticos</strong> y <strong>2 preguntas de comprobación</strong> después de cada bloque (6 preguntas en total).
+          </p>
+          <p class="prose">
+            <strong>Cómo funciona el recorrido:</strong> avanzarás siempre hacia adelante sin retroceder a pasos anteriores. Al final, necesitas alcanzar el <strong>100%</strong> de aciertos; si obtienes menos del 100%, el sistema te mostrará en qué acertaste o te equivocaste y reiniciarás el recorrido hasta lograr el 100%.
+          </p>
+        </section>
+
+        <section class="card is-interactive">
+          <form onsubmit="handleRegisterSubmit(event)" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="student-id-input">Nombre completo o código de estudiante</label>
+              <p class="field-hint">Ejemplo: «Rosa Quilumba — 8vo B» o «Est-08-14». Aparecerá en tu resultado final.</p>
+              <input
+                type="text"
+                id="student-id-input"
+                class="text-input"
+                autocomplete="name"
+                maxlength="80"
+                value="${escapeHtml(appState.studentId)}"
+              >
+              <div id="student-id-error" class="inline-error" role="alert"></div>
+            </div>
+
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary">
+                <span>Comenzar guía paso a paso</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    /* ---------- BLOCK 1: CONCEPTS ---------- */
+    function renderBlock1View() {
+      return `
+        <div class="block-grid-wrapper">
+          <div class="asymmetric-grid">
+            <article class="card">
+              <p class="kicker">Bloque 1 de 3 · Fundamentos</p>
+              <h2 class="section-heading">¿Qué es una desigualdad y qué es una inecuación?</h2>
+              <p class="prose">
+                En nuestra vida diaria comparamos cantidades todo el tiempo. Cuando dos cantidades valen exactamente lo mismo, tenemos una <strong>igualdad</strong>, como <span class="math-chip">5 = 3 + 2</span> (por ejemplo, 5 quintales de maíz equivalen exactamente a 3 quintales más 2 quintales).
+              </p>
+              <p class="prose">
+                Pero, ¿qué pasa cuando <em>no</em> valen lo mismo? Aparece una <strong>desigualdad</strong>, que es lo contrario de una igualdad. En lugar del signo <span class="math-chip">=</span>, usamos los signos de orden:
+              </p>
+              <table class="almanac-table">
+                <thead>
+                  <tr>
+                    <th>Signo</th>
+                    <th>Cómo se lee</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="math-chip">&gt;</span></td>
+                    <td>Mayor que</td>
+                    <td><span class="math-chip">10 &gt; 7</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="math-chip">&lt;</span></td>
+                    <td>Menor que</td>
+                    <td><span class="math-chip">8 &lt; 5 + 4</span> (8 es menor que 9)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="math-chip">≥</span></td>
+                    <td>Mayor o igual que</td>
+                    <td>Mínimo ese valor o más</td>
+                  </tr>
+                  <tr>
+                    <td><span class="math-chip">≤</span></td>
+                    <td>Menor o igual que</td>
+                    <td>Máximo ese valor o menos</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <h3 class="sub-heading" style="margin-top: var(--space-lg);">Cómo reconocer una inecuación</h3>
+              <p class="prose">
+                Una <strong>inecuación</strong> es una <strong>desigualdad entre dos expresiones algebraicas</strong>. Para reconocerla rápido, verifica dos cosas:
+              </p>
+              <p class="prose">
+                <strong>1.</strong> Tiene un signo de desigualdad (<span class="math-chip">&gt;</span>, <span class="math-chip">&lt;</span>, <span class="math-chip">≥</span> o <span class="math-chip">≤</span>).<br>
+                <strong>2.</strong> Tiene al menos una <strong>variable</strong> (una letra). Casi siempre usamos la <span class="math-chip">x</span>, pero puede ser cualquier letra: <span class="math-chip">5 &gt; 10a</span>, <span class="math-chip">10b</span>, <span class="math-chip">10m</span> o <span class="math-chip">10p</span>.
+              </p>
+              <p class="prose">
+                Si el exponente más grande de la variable es <span class="math-chip">1</span> (como <span class="math-chip">x + 1 &gt; 10</span>), se llama <strong>inecuación lineal</strong>. Si el exponente de la <span class="math-chip">x</span> es <span class="math-chip">2</span> (como <span class="math-chip">x² + 3 &gt; 10</span>), es una <strong>inecuación cuadrática</strong>.
+              </p>
+            </article>
+
+            <aside class="card is-leaf-highlight is-interactive">
+              <p class="kicker">Laboratorio de la finca</p>
+              <h3 class="sub-heading">Clasifica cada situación</h3>
+              <p class="muted-note" style="margin-bottom: var(--space-sm);">
+                Toca cada caso para ver si es igualdad, desigualdad numérica o inecuación:
+              </p>
+              <div id="block1-lab-container"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="advanceStep()">
+            <span>Ir a las 2 preguntas del Bloque 1</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBlock1Lab() {
+      var container = document.getElementById(`block1-lab-container`);
+      if (!container) return;
+
+      var cases = [
+        {
+          tab: `Caso 1`,
+          expr: `5 = 3 + 2`,
+          context: `5 sacos de papa pesan igual que 3 sacos más 2 sacos.`,
+          tag: `Igualdad`,
+          explain: `Usa el signo igual (=) y no tiene incógnita. Compara dos expresiones exactamente iguales.`
+        },
+        {
+          tab: `Caso 2`,
+          expr: `8 < 5 + 4`,
+          context: `8 litros de agua en un balde son menos que 5 litros más 4 litros (9 litros).`,
+          tag: `Desigualdad numérica`,
+          explain: `Tiene el signo menor que (<), pero solo hay números conocidos. Todavía no es una inecuación porque falta una letra.`
+        },
+        {
+          tab: `Caso 3`,
+          expr: `x + 12 > 50`,
+          context: `Un saco de maíz de peso desconocido (x) más 12 lb de fréjol supera las 50 lb.`,
+          tag: `Inecuación lineal`,
+          explain: `¡Es una inecuación! Tiene un signo de desigualdad (>) y una variable (x) con exponente 1.`
+        }
+      ];
+
+      var active = cases[uiTemp.block1Sample] || cases[0];
+      var tabsHtml = ``;
+      for (var i = 0; i < cases.length; i++) {
+        var activeCls = i === uiTemp.block1Sample ? ` is-active` : ``;
+        tabsHtml += `<button type="button" class="lab-tab-btn${activeCls}" onclick="setBlock1Sample(${i})">${cases[i].tab}</button>`;
+      }
+
+      container.innerHTML = `
+        <div class="lab-panel">
+          <div class="lab-tabs">${tabsHtml}</div>
+          <div class="math-display-box">${active.expr}</div>
+          <p class="muted-note"><strong>Contexto:</strong> ${active.context}</p>
+          <div class="status-banner is-info">
+            <strong>Clasificación: ${active.tag}.</strong> ${active.explain}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- BLOCK 2: SOLVING & INFINITE SOLUTIONS ---------- */
+    function renderBlock2View() {
+      return `
+        <div class="block-grid-wrapper">
+          <div class="asymmetric-grid">
+            <article class="card">
+              <p class="kicker">Bloque 2 de 3 · Conjunto solución</p>
+              <h2 class="section-heading">¿Qué significa resolver una inecuación?</h2>
+              <p class="prose">
+                Resolver una inecuación es <strong>hallar todos los valores de la variable</strong> (como la <span class="math-chip">x</span>) para los cuales la desigualdad es <strong>verdadera</strong>.
+              </p>
+              <p class="prose">
+                Veamos el ejemplo de la clase: <span class="math-chip">x + 1 &gt; 10</span>.
+                Si probamos con <span class="math-chip">x = 20</span>, queda <span class="math-chip">20 + 1 = 21 &gt; 10</span> (verdadero). Si probamos con <span class="math-chip">x = 50</span>, queda <span class="math-chip">50 + 1 = 51 &gt; 10</span> (¡también verdadero!).
+              </p>
+              <p class="prose">
+                Por eso, a diferencia de una ecuación común, <strong>una inecuación generalmente tiene infinito número de respuestas</strong>.
+              </p>
+              <h3 class="sub-heading">Despeje e intervalo</h3>
+              <p class="prose">
+                Para encontrar todas las respuestas rápido, despejamos la <span class="math-chip">x</span> igual que en una ecuación: el <span class="math-chip">1</span> que está sumando pasa a restar:
+              </p>
+              <div class="math-display-box">x &gt; 10 - 1  →  x &gt; 9</div>
+              <p class="prose">
+                Esto se lee: <em>«los números mayores que 9»</em>. Como son infinitos valores (como los litros de agua mayores que 9 que caben en un reservorio), se representa mediante un <strong>gráfico</strong> en la recta numérica o como el <strong>intervalo</strong> <span class="math-chip">(9, ∞)</span>, desde 9 (sin incluir al 9) hasta el infinito.
+              </p>
+            </article>
+
+            <aside class="card is-leaf-highlight is-interactive">
+              <p class="kicker">Probador en vivo</p>
+              <h3 class="sub-heading">Prueba valores en x + 1 &gt; 10</h3>
+              <p class="muted-note" style="margin-bottom: var(--space-sm);">
+                Mueve el deslizador para probar distintos valores de <span class="math-chip">x</span> y ver en la recta cuáles hacen verdadera la desigualdad:
+              </p>
+              <div id="block2-lab-container"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="advanceStep()">
+            <span>Ir a las 2 preguntas del Bloque 2</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBlock2Lab() {
+      var container = document.getElementById(`block2-lab-container`);
+      if (!container) return;
+
+      var x = uiTemp.block2SliderX;
+      var sum = x + 1;
+      var isTrue = sum > 10;
+
+      /* Map 0..25 onto x=20..280 inside viewBox 0..300 */
+      function mapX(val) {
+        return 20 + (val / 25) * 260;
+      }
+      var x9 = mapX(9);
+      var xCurr = mapX(x);
+
+      container.innerHTML = `
+        <div class="lab-panel">
+          <label class="field-label" for="slider-x-b2">Valor de prueba: x = ${x}</label>
+          <input
+            type="range"
+            id="slider-x-b2"
+            class="range-slider"
+            min="0"
+            max="25"
+            step="1"
+            value="${x}"
+            oninput="updateBlock2Slider(this.value)"
+          >
+          <div class="math-display-box">${x} + 1 = ${sum}  ${isTrue ? `&gt;` : `≤`}  10</div>
+          <div class="svg-viz-wrap">
+            <svg viewBox="0 0 300 84" width="100%" height="84" role="img" aria-label="Recta numérica de 0 a 25 mostrando el intervalo solución desde 9 hasta infinito">
+              <!-- Base axis -->
+              <line x1="20" y1="42" x2="285" y2="42" stroke="var(--outline)" stroke-width="2" />
+              <!-- Solution ray (9, infinity) -->
+              <line x1="${x9}" y1="42" x2="288" y2="42" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" />
+              <polygon points="292,42 282,36 282,48" fill="var(--primary)" />
+              <!-- Ticks 0, 9, 25 -->
+              <line x1="20" y1="36" x2="20" y2="48" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="20" y="66" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">0</text>
+              <text x="${x9}" y="66" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="600" font-family="var(--font-label)">9 (abierto)</text>
+              <text x="280" y="66" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="600" font-family="var(--font-label)">∞</text>
+              <!-- Open circle at 9 -->
+              <circle cx="${x9}" cy="42" r="5.5" fill="var(--background)" stroke="var(--primary)" stroke-width="2.5" />
+              <!-- Current x marker -->
+              <circle cx="${xCurr}" cy="24" r="6" fill="${isTrue ? `var(--primary)` : `var(--error)`}" />
+              <text x="${xCurr}" y="13" text-anchor="middle" fill="${isTrue ? `var(--primary)` : `var(--error)`}" font-size="11" font-weight="700" font-family="var(--font-label)">x=${x}</text>
+            </svg>
+          </div>
+          <div class="status-banner ${isTrue ? `is-true` : `is-false`}">
+            ${isTrue
+              ? `Verdadero: ${x} es mayor que 9, por eso pertenece al intervalo solución (9, ∞).`
+              : `Falso: ${x} no supera a 9 (al sumar 1 da ${sum}, que no es mayor que 10).`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- BLOCK 3: SOLVING & THE NEGATIVE RULE ---------- */
+    function renderBlock3View() {
+      return `
+        <div class="block-grid-wrapper">
+          <div class="asymmetric-grid">
+            <article class="card">
+              <p class="kicker">Bloque 3 de 3 · La regla de oro</p>
+              <h2 class="section-heading">Cómo despejar y cuándo cambia el signo</h2>
+              <p class="prose">
+                Las inecuaciones se resuelven <strong>casi todo igual</strong> que las ecuaciones: lo que suma pasa a restar, lo que resta pasa a sumar (como en <span class="math-chip">x - 3 &lt; 5</span> → <span class="math-chip">x &lt; 8</span>), y lo que multiplica positivo pasa a dividir (como en <span class="math-chip">3x &gt; 9</span> → <span class="math-chip">x &gt; 3</span>). En esos casos, <strong>el signo de desigualdad NO cambia</strong>.
+              </p>
+              <p class="prose">
+                <strong>El único cambio importante:</strong> siempre que multipliquemos o dividamos por un <strong>número negativo</strong>, el signo de la desigualdad <strong>tiene que cambiar</strong> (gira al sentido contrario).
+              </p>
+
+              <h3 class="sub-heading">El truco seguro: multiplicar por -1</h3>
+              <p class="prose">
+                Si al final la <span class="math-chip">x</span> está multiplicada por un número negativo, como en <span class="math-chip">-5x &gt; 20</span>, el profesor recomienda multiplicar <strong>toda la inecuación por -1</strong>, es decir, cambiar los tres signos a la vez:
+              </p>
+              <div class="math-display-box">
+                -5x &gt; 20  →  5x &lt; -20  →  x &lt; -20 / 5  →  x &lt; -4
+              </div>
+              <p class="prose">
+                <strong>¡Ojo con la diferencia!</strong> En <span class="math-chip">x - 3 &lt; 5</span>, el 3 está <em>restando</em> (pasa a sumar, no gira el signo). En cambio, en <span class="math-chip">-4x ≥ 20</span> o <span class="math-chip">-2x &lt; 10</span>, el negativo está <em>multiplicando</em> a la <span class="math-chip">x</span>, así que al multiplicar por <span class="math-chip">-1</span> el signo <strong>sí cambia</strong> (<span class="math-chip">4x ≤ -20</span> → <span class="math-chip">x ≤ -5</span> y <span class="math-chip">2x &gt; -10</span> → <span class="math-chip">x &gt; -5</span>).
+              </p>
+            </article>
+
+            <aside class="card is-leaf-highlight is-interactive">
+              <p class="kicker">Simulador paso a paso</p>
+              <h3 class="sub-heading">¿Cambia el signo o se mantiene?</h3>
+              <p class="muted-note" style="margin-bottom: var(--space-sm);">
+                Compara los dos casos del video paso a paso:
+              </p>
+              <div id="block3-lab-container"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="advanceStep()">
+            <span>Ir a las 2 preguntas finales (Bloque 3)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderBlock3Lab() {
+      var container = document.getElementById(`block3-lab-container`);
+      if (!container) return;
+
+      var isNeg = uiTemp.block3Case === `neg`;
+      var step = uiTemp.block3Step;
+
+      var stepsData = isNeg ? [
+        {
+          expr: `-5x > 20`,
+          note: `Observa: el -5 está multiplicando a la x (es negativo). Necesitamos pasarlo a positivo multiplicando toda la inecuación por -1.`,
+          btnLabel: `Paso 1: Multiplicar todo por -1`
+        },
+        {
+          expr: `5x < -20`,
+          note: `Cambiaron los tres elementos: -5x pasó a 5x, el signo > giró a <, y +20 pasó a -20.`,
+          btnLabel: `Paso 2: Pasar el 5 a dividir`
+        },
+        {
+          expr: `x < -4`,
+          note: `Como 5 ahora es positivo, divide normalmente (-20 / 5 = -4). ¡Resultado listo: x < -4!`
+        }
+      ] : [
+        {
+          expr: `x - 3 < 5`,
+          note: `Observa: el 3 está RESTANDO a la x, no multiplicándola. Aquí NO hace falta multiplicar por -1.`,
+          btnLabel: `Paso 1: Pasar el 3 a sumar`
+        },
+        {
+          expr: `x < 5 + 3`,
+          note: `El 3 pasó a sumar al otro lado y el signo < se mantiene exactamente igual.`,
+          btnLabel: `Paso 2: Sumar 5 + 3`
+        },
+        {
+          expr: `x < 8`,
+          note: `Resultado: x < 8. Recuerda: al pasar a sumar o restar, el signo de desigualdad nunca cambia.`
+        }
+      ];
+
+      var curr = stepsData[step] || stepsData[0];
+      var actionBtnHtml = step < stepsData.length - 1
+        ? `<button type="button" class="btn btn-primary" onclick="setBlock3Step(${step + 1})">${curr.btnLabel}</button>`
+        : `<button type="button" class="btn btn-secondary" onclick="setBlock3Step(0)">Repetir demostración</button>`;
+
+      container.innerHTML = `
+        <div class="lab-panel">
+          <div class="lab-tabs">
+            <button type="button" class="lab-tab-btn${isNeg ? ` is-active` : ``}" onclick="setBlock3Case('neg')">-5x &gt; 20 (negativo multiplica)</button>
+            <button type="button" class="lab-tab-btn${!isNeg ? ` is-active` : ``}" onclick="setBlock3Case('sub')">x - 3 &lt; 5 (solo resta)</button>
+          </div>
+          <div class="math-display-box">${escapeHtml(curr.expr)}</div>
+          <div class="status-banner ${isNeg && step > 0 ? `is-info` : `is-true`}">
+            ${escapeHtml(curr.note)}
+          </div>
+          <div class="action-row" style="margin-top: var(--space-xs);">
+            ${actionBtnHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------- QUESTION VIEW ---------- */
+    function renderQuestionView(qIndex) {
+      var q = QUESTIONS[qIndex];
+      if (!q) return ``;
+
+      var existingAnswer = appState.answers[q.id];
+      var orderKeys = appState.optionOrders[q.id] || q.options.map(function(o) { return o.key; });
+      var letters = [`A`, `B`, `C`, `D`];
+
+      var optionsHtml = ``;
+      for (var i = 0; i < orderKeys.length; i++) {
+        var key = orderKeys[i];
+        var opt = null;
+        for (var j = 0; j < q.options.length; j++) {
+          if (q.options[j].key === key) { opt = q.options[j]; break; }
+        }
+        if (!opt) continue;
+
+        var cls = `option-btn`;
+        var disabledAttr = existingAnswer ? `disabled` : ``;
+        if (existingAnswer) {
+          if (existingAnswer.selectedKey === opt.key) {
+            cls += opt.correct ? ` is-correct-selected` : ` is-wrong-selected`;
+          } else if (opt.correct && !existingAnswer.correct) {
+            cls += ` is-correct-hint`;
+          }
+        }
+
+        optionsHtml += `
+          <button
+            type="button"
+            class="${cls}"
+            ${disabledAttr}
+            onclick="selectQuestionOption('${q.id}', '${opt.key}')"
+          >
+            <span class="option-letter">${letters[i]}</span>
+            <span class="option-text">${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      }
+
+      var feedbackHtml = ``;
+      var nextBtnLabel = `Continuar al siguiente paso`;
+      if (qIndex === 1) nextBtnLabel = `Avanzar al Bloque 2`;
+      else if (qIndex === 3) nextBtnLabel = `Avanzar al Bloque 3`;
+      else if (qIndex === 5) nextBtnLabel = `Ver validación y resumen final`;
+      else nextBtnLabel = `Siguiente pregunta`;
+
+      if (existingAnswer) {
+        feedbackHtml = `
+          <div class="feedback-box ${existingAnswer.correct ? `is-correct` : `is-incorrect`}" role="status">
+            <p class="feedback-title">${existingAnswer.correct ? `Respuesta correcta` : `Respuesta incorrecta`}</p>
+            <p class="feedback-body">${escapeHtml(existingAnswer.feedback)}</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="advanceStep()">
+              <span>${nextBtnLabel}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+      } else {
+        feedbackHtml = `
+          <p class="muted-note" style="margin-top: var(--space-md);">
+            Elige una opción para recibir la retroalimentación inmediata y desbloquear el botón de avance.
+          </p>
+        `;
+      }
+
+      return `
+        <section class="card is-interactive">
+          <p class="kicker">${escapeHtml(q.blockTitle)}</p>
+          <h2 class="section-heading">${escapeHtml(q.prompt)}</h2>
+          <div class="options-list" role="group" aria-label="Opciones de respuesta">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </section>
+      `;
+    }
+
+    /* ---------- FINAL VALIDATION & SUMMARY VIEW ---------- */
+    function renderSummaryView() {
+      var score = calculateScore();
+      var passed = score.percent === 100;
+
+      var topBannerHtml = ``;
+      if (passed) {
+        topBannerHtml = `
+          <section class="card is-leaf-highlight">
+            <p class="kicker">Validación final completada al 100%</p>
+            <h2 class="section-heading">¡Excelente trabajo, ${escapeHtml(appState.studentId)}!</h2>
+            <div class="key-figure">${score.percent}% (${score.correctCount} de ${score.total} correctas)</div>
+            <p class="prose">
+              Completaste todo el recorrido en el <strong>Intento #${appState.attemptCount}</strong> alcanzando el 100% requerido. Ya sabes distinguir desigualdades e inecuaciones, interpretar sus infinitas soluciones y aplicar el cambio de signo al multiplicar o dividir por negativos.
+            </p>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="downloadSummaryTxt()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Descargar resumen (.txt)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="restartJourney()">
+                <span>Practicar de nuevo desde el Bloque 1</span>
+              </button>
+            </div>
+          </section>
+        `;
+      } else {
+        topBannerHtml = `
+          <section class="card is-interactive">
+            <p class="kicker">Validación final · Se requiere 100%</p>
+            <h2 class="section-heading">Aún no alcanzas el 100%, ${escapeHtml(appState.studentId)}</h2>
+            <div class="key-figure">${score.percent}% (${score.correctCount} de ${score.total} correctas)</div>
+            <p class="prose">
+              Resultado del <strong>Intento #${appState.attemptCount}</strong>. Para aprobar esta guía de estudio debes completar todas las preguntas con el <strong>100%</strong>. Revisa el desglose de abajo para entender en qué acertaste y por qué te equivocaste, y luego reinicia el recorrido.
+            </p>
+            <div class="action-row">
+              <button type="button" class="btn btn-ochre" onclick="restartJourney()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Reiniciar recorrido hasta alcanzar el 100%</span>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      var breakdownHtml = ``;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var ans = appState.answers[q.id];
+        var isRight = ans && ans.correct;
+        var selectedText = ans ? ans.selectedText : `Sin respuesta`;
+        var correctText = ans ? ans.correctText : ``;
+        var fbText = ans ? ans.feedback : `No se registró respuesta.`;
+
+        breakdownHtml += `
+          <article class="breakdown-card">
+            <div class="breakdown-header">
+              <span class="badge is-ochre">${escapeHtml(q.blockTitle)}</span>
+              <span class="badge ${isRight ? `is-correct` : `is-incorrect`}">
+                ${isRight ? `Correcta` : `Incorrecta`}
+              </span>
+            </div>
+            <h3 class="sub-heading" style="margin-bottom: 0;">${i + 1}. ${escapeHtml(q.prompt)}</h3>
+            <div class="breakdown-answer-box">
+              <strong>Tu respuesta:</strong> ${escapeHtml(selectedText)}
+              ${!isRight && correctText ? `<br><strong>Respuesta correcta:</strong> ${escapeHtml(correctText)}` : ``}
+            </div>
+            <p class="prose" style="margin-bottom: 0;">
+              <strong>Por qué ${isRight ? `acertaste` : `te equivocaste`}:</strong> ${escapeHtml(fbText)}
+            </p>
+          </article>
+        `;
+      }
+
+      return `
+        ${topBannerHtml}
+        <section>
+          <p class="kicker">Desglose completo de respuestas</p>
+          <h2 class="section-heading">Revisión de las 6 preguntas</h2>
+          <div class="breakdown-list">
+            ${breakdownHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    /* Boot */
+    initApp();
+  </script>
+</body>
+</html>
